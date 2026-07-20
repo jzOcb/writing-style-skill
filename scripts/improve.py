@@ -55,7 +55,7 @@ def get_paths(args=None):
     if args and hasattr(args, 'skill') and args.skill:
         skill_name = Path(args.skill).name
 
-    base = Path.home() / "clawd" / "memory"
+    base = _BASE
 
     log_dir = Path(os.environ.get("SKILL_LOG_DIR",
                    getattr(args, 'log_dir', None) or
