@@ -47,7 +47,7 @@ def get_log_dir(args=None):
         d = Path(os.environ["SKILL_LOG_DIR"])
     elif args and hasattr(args, 'skill') and args.skill:
         skill_name = Path(args.skill).name
-        d = Path.home() / "clawd" / "memory" / "skill-runs" / skill_name
+        d = _detect_base() / "skill-runs" / skill_name
     else:
         d = DEFAULT_LOG_DIR
     d.mkdir(parents=True, exist_ok=True)
